@@ -54,13 +54,13 @@
     </div>
     <h1>Ergo Creator Royalties — NFT Covenant &amp; Pull Subscriptions</h1>
     <p class="sub">
-      Test an unbypassable self-propagating NFT royalty covenant (<code>EnforcedRoyaltyEscrow</code>, <code>695 B</code>) against rogue zero-royalty marketplaces, and simulate safe isolated SaaS pull billing (<code>RecurringSubscriptionVault</code>, <code>400 B</code>).
+      Test an unbypassable self-propagating NFT royalty covenant (<code>EnforcedRoyaltyEscrow</code>, <code>884 B</code>) against rogue zero-royalty marketplaces, and simulate safe isolated SaaS pull billing (<code>RecurringSubscriptionVault</code>, <code>649 B</code>).
     </p>
     <div class="metrics">
-      <div class="metric"><div class="k">EnforcedRoyaltyEscrow</div><div class="v">695 B · 0.04%</div><div class="s">0-sig buy · mandatory 5% creator cut</div></div>
+      <div class="metric"><div class="k">EnforcedRoyaltyEscrow</div><div class="v">884 B · 0.05%</div><div class="s">0-sig buy · mandatory 5% creator cut</div></div>
       <div class="metric"><div class="k">Anti-Wash Floor</div><div class="v">0.1 ERG min</div><div class="s">P2P transfers still pay creator floor</div></div>
-      <div class="metric"><div class="k">RecurringSubscriptionVault</div><div class="v">400 B · 0.02%</div><div class="s">0-sig 1-period merchant pull</div></div>
-      <div class="metric"><div class="k">Instant Cancel / Close</div><div class="v">0.05% / 0.02%</div><div class="s">100% unbilled ERG back · 0 dust</div></div>
+      <div class="metric"><div class="k">RecurringSubscriptionVault</div><div class="v">649 B · 0.05%</div><div class="s">0-sig solo 1-period pull · surplus-safe</div></div>
+      <div class="metric"><div class="k">Instant Cancel / Close</div><div class="v">0.06% / 0.04%</div><div class="s">100% unbilled ERG back · 0 dust</div></div>
     </div>
   </div>
 </header>
@@ -117,7 +117,7 @@ function renderNft() {
 }
 function listNft() {
   listPrice = Math.max(1, Number(document.getElementById('nftPrice').value || 40));
-  log('rLog', `[mode=0L · proveDlog(owner)] Listed Artwork NFT #001 for ${listPrice} ERG. BlockCost = 709 (0.07%).`, 'infot');
+  log('rLog', `[mode=0L · proveDlog(owner)] Listed Artwork NFT #001 for ${listPrice} ERG. BlockCost = 783 (0.08%).`, 'infot');
   renderNft();
 }
 function buyNft(rogue) {
@@ -129,12 +129,12 @@ function buyNft(rogue) {
   const roy = Math.max(listPrice * 0.05, 0.1);
   const sellerNet = listPrice - roy;
   ownerIdx += 1; sales += 1; royalties += roy; listPrice = 0;
-  log('rLog', `[mode=1L · 0-Sig Sale ✔] Buyer acquired NFT! Creator received ${roy.toFixed(2)} ERG (R4=SELF.id), Seller received ${sellerNet.toFixed(2)} ERG. Auto-delisted. BlockCost = 419 (0.04%).`, 'okt');
+  log('rLog', `[mode=1L · 0-Sig Sale ✔] Buyer acquired NFT! Creator received ${roy.toFixed(2)} ERG (R4=SELF.id), Seller received ${sellerNet.toFixed(2)} ERG. Auto-delisted. BlockCost = 495 (0.05%).`, 'okt');
   renderNft();
 }
 function p2pNft() {
   ownerIdx += 1; sales += 1; royalties += 0.1; listPrice = 0;
-  log('rLog', `[mode=2L · P2P Floor Transfer ✔] Transferred to ${OWNERS[ownerIdx % OWNERS.length]} inside covenant; paid mandatory 0.10 ERG anti-wash floor to Creator. BlockCost = 777 (0.08%).`, 'warnt');
+  log('rLog', `[mode=2L · P2P Floor Transfer ✔] Transferred to ${OWNERS[ownerIdx % OWNERS.length]} inside covenant; paid mandatory 0.10 ERG anti-wash floor to Creator. BlockCost = 847 (0.08%).`, 'warnt');
   renderNft();
 }
 
@@ -163,16 +163,16 @@ function pullSub(months) {
   bal -= 2.0; paid += 1; nextH += 21600;
   if (paid >= 3 || bal < 0.001) {
     active = false;
-    log('sLog', `[mode=0L · Final Period #${paid} Close ✔] Paid 1.998 ERG to Merchant (0-sig, R4=SELF.id) & closed vault cleanly with 0 dust! BlockCost = 156 (0.02%).`, 'okt');
+    log('sLog', `[mode=0L · Final Period #${paid} Close ✔] Paid 1.998 ERG to Merchant (solo 0-sig, R4=SELF.id) & closed vault cleanly with 0 dust! BlockCost = 381 (0.04%).`, 'okt');
   } else {
-    log('sLog', `[mode=0L · Period #${paid} Pull ✔] Paid 1.998 ERG to Merchant (0-sig, R4=SELF.id), advanced nextChargeH to ${nextH}. BlockCost = 237 (0.02%).`, 'okt');
+    log('sLog', `[mode=0L · Period #${paid} Pull ✔] Paid 1.998 ERG to Merchant (solo 0-sig, R4=SELF.id), advanced nextChargeH to ${nextH}. BlockCost = 480 (0.05%).`, 'okt');
   }
   renderSub();
 }
 function cancelSub() {
   if (!active) { log('sLog', '[REJECTED] Vault already closed.', 'badt'); return; }
   const rec = bal; bal = 0; active = false;
-  log('sLog', `[mode=1L · proveDlog(subscriber) ✔] Instant cancel! Subscriber recovered 100% of unbilled ${rec.toFixed(2)} ERG. BlockCost = 489 (0.05%).`, 'warnt');
+  log('sLog', `[mode=1L · proveDlog(subscriber) ✔] Instant cancel! Subscriber recovered 100% of unbilled ${rec.toFixed(2)} ERG. BlockCost = 644 (0.06%).`, 'warnt');
   renderSub();
 }
 function resetSub() { curH = 3100000; nextH = 3100000; bal = 6.0; paid = 0; active = true; document.getElementById('sLog').innerHTML = ''; renderSub(); }

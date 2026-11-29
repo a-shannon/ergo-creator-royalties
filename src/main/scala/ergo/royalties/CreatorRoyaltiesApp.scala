@@ -40,6 +40,7 @@ object CreatorRoyaltiesApp {
     )
     specs.foreach { case (name, (tree, bytes)) =>
       println(f"  [$name%-26s] ErgoTree = ${bytes.length}%4d B | Mainnet P2S: ${CreatorRoyaltyContracts.p2sAddress(tree, mainnet = true).take(28)}...")
+      println(s"    ErgoTreeHex: ${Base16.encode(bytes)}")
     }
   }
 
